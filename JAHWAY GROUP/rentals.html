@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipment Rentals | JAHWAY GROUP</title>
+  <meta name="description" content="Rent a cutting machine, drilling machine or demolition machine from JAHWAY GROUP, Spintex Road, Accra.">
+
+  <!-- Google Fonts: Poppins (headings) and Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Our CSS files (the order matters) -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- Announcement bar -->
+  <div class="announcement">
+    <div class="container announcement__inner">
+      <a href="tel:+233537411739"><i class="fa-solid fa-phone"></i> +233 53 741 1739</a>
+      <span><i class="fa-solid fa-location-dot"></i> Spintex Road, Accra</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__inner">
+
+      <a href="index.html" class="logo">JAHWAY <span>GROUP</span></a>
+
+      <nav class="nav" id="nav">
+        <button class="nav__close" id="navClose" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Home</a></li>
+          <li class="nav__dropdown">
+            <a href="shop.html" class="nav__link">Shop <i class="fa-solid fa-chevron-down"></i></a>
+            <ul class="dropdown__menu">
+              <li><a href="shop.html">All Products</a></li>
+              <li><a href="shop.html?category=phone-accessories">Phone Accessories</a></li>
+              <li><a href="shop.html?category=door-locks-security">Door Locks &amp; Security</a></li>
+            </ul>
+          </li>
+          <li><a href="rentals.html" class="nav__link">Equipment Rentals</a></li>
+          <li><a href="about.html" class="nav__link">About</a></li>
+          <li><a href="contact.html" class="nav__link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <a href="order-list.html" class="icon-btn" aria-label="My Order List">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="order-count" id="orderCount">0</span>
+        </a>
+        <a href="https://wa.me/233537411739" class="btn btn--gold header__whatsapp" target="_blank" rel="noopener">WhatsApp Us</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Page banner -->
+    <section class="page-banner">
+      <div class="container">
+        <h1>Equipment Rentals</h1>
+        <p>Need a machine for your job? Send us a rental enquiry on WhatsApp.</p>
+      </div>
+    </section>
+
+    <!-- Equipment cards -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Available Equipment</h2>
+          <p>Rentals are by enquiry. We reply with availability, rate and conditions.</p>
+        </div>
+        <div class="rental-grid" id="rentalGrid"></div>
+      </div>
+    </section>
+
+    <!-- How renting works -->
+    <section class="section section--grey">
+      <div class="container">
+        <div class="section-title">
+          <h2>How Renting Works</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step__number">1</div>
+            <h3>Choose a Machine</h3>
+            <p>Pick the equipment you need and fill in the form below.</p>
+          </div>
+          <div class="step">
+            <div class="step__number">2</div>
+            <h3>Send on WhatsApp</h3>
+            <p>Your details open in WhatsApp, ready to send to us.</p>
+          </div>
+          <div class="step">
+            <div class="step__number">3</div>
+            <h3>We Confirm With You</h3>
+            <p>We reply with availability, the rental rate and conditions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rental form -->
+    <section class="section" id="rental-form">
+      <div class="container rental-form-wrap">
+
+        <div class="section-title">
+          <h2>Rental Enquiry</h2>
+          <p>Fill in the form, then send it on WhatsApp.</p>
+        </div>
+
+        <!-- PLACEHOLDER: rental terms (owner to confirm) -->
+        <div class="info-box">
+          <h3><i class="fa-solid fa-circle-info"></i> Rental terms</h3>
+          <p>[PLACEHOLDER: deposit, ID requirement and damage policy. Owner to confirm.]</p>
+        </div>
+
+        <form class="rental-form" id="rentalForm" novalidate>
+
+          <div class="form-group">
+            <label for="rentalEquipment">Equipment *</label>
+            <select id="rentalEquipment" required></select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rentalName">Full name *</label>
+              <input type="text" id="rentalName" required>
+            </div>
+            <div class="form-group">
+              <label for="rentalPhone">Phone number *</label>
+              <input type="tel" id="rentalPhone" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rentalDate">Rental start date *</label>
+              <input type="date" id="rentalDate" required>
+            </div>
+            <div class="form-group">
+              <label for="rentalDays">Number of days *</label>
+              <input type="number" id="rentalDays" min="1" max="365" value="1" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rentalMethod">Pickup or delivery *</label>
+            <select id="rentalMethod" required>
+              <option value="Pickup">Pickup</option>
+              <option value="Delivery">Delivery</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="locationGroup" hidden>
+            <label for="rentalLocation">Delivery location *</label>
+            <input type="text" id="rentalLocation" placeholder="Where should we deliver?">
+          </div>
+
+          <div class="form-group">
+            <label for="rentalNote">Short note about the job (optional)</label>
+            <textarea id="rentalNote" rows="3"></textarea>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn--whatsapp btn--block">
+            <i class="fa-brands fa-whatsapp"></i> Send Rental Enquiry on WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+
+      <div class="footer__col">
+        <a href="index.html" class="logo logo--light">JAHWAY <span>GROUP</span></a>
+        <p class="footer__text">Your one stop store for quality products and excellent service.</p>
+        <div class="footer__social">
+          <!-- PLACEHOLDER: replace # with the real social media links -->
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="rentals.html">Equipment Rentals</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="shop.html?category=phone-accessories">Phone Accessories</a></li>
+          <li><a href="shop.html?category=door-locks-security">Door Locks &amp; Security</a></li>
+          <li><a href="rentals.html">Equipment Rentals</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contact Us</h4>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> Spintex Road, Accra, Ghana</li>
+          <li><i class="fa-solid fa-phone"></i> <a href="tel:+233537411739">+233 53 741 1739</a></li>
+          <li><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/233537411739" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+          <!-- PLACEHOLDER: opening hours (owner to confirm) -->
+          <li><i class="fa-regular fa-clock"></i> Opening hours: [PLACEHOLDER]</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container">
+        <p>&copy; 2026 JAHWAY GROUP. All rights reserved.</p>
+        <p class="footer__legal">
+          <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms &amp; Conditions</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky WhatsApp button -->
+  <a href="https://wa.me/233537411739?text=Hello%20JAHWAY%20GROUP%2C%20I%20need%20help."
+     class="whatsapp-float"
+     target="_blank"
+     rel="noopener"
+     aria-label="Chat with JAHWAY GROUP on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <script src="js/data/rentals.js"></script>
+  <script src="js/order.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/rental-form.js"></script>
+</body>
+</html>
